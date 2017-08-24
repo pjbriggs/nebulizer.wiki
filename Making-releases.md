@@ -6,7 +6,7 @@ In Local Git Clone
 ------------------
 
 * Make a new ``release-X.Y.Z`` branch based off ``devel`` (can be local)
-* Update the `CHANGELOG.rst`` with significant changes since the last release
+* Update the `CHANGELOG.rst` with significant changes since the last release
 * Update the version number in ``nebulizer/__init__.py``
 * Commit these changes to the ``release-X.Y.Z`` branch
 * Checkout ``devel``, merge ``release-X.Y.Z`` changes and push to GitHub
