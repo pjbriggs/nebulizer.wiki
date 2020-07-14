@@ -23,11 +23,22 @@ On GitHub
 Push to PyPI
 ------------
 
-* If not already registered: ``python setup.py register -r pypi``
-* Download ``nebulizer-vX.Y.Z.tar.gz`` from GitHub and unpack
-* From unpacked directory, push latest version with ``python setup.py sdist upload -r pypi``
+Pre-requisites:
 
-Additional info
----------------
+* If not already registered: `python setup.py register -r pypi`
+* If registered then remove the repository line in the `[pypi]` section of your `~/.pypirc` file
+* Check you're using Python 2.7.9+
 
-See notes in https://github.com/fls-bioinformatics-core/RnaChipIntegrator/issues/20 for more details.
+Make a `virtualenv` for uploading:
+
+    virtualenv pypi-upload
+    . pypi-upload/bin/activate
+    pip install -U pip setuptools twine
+
+(NB needs `setuptools` 27+ and `twine` 1.8.0+ for Python 2.)
+
+Create distribution and upload to PyPI:
+
+* Download `nebulizer-vX.Y.Z.tar.gz` from GitHub and unpack
+* In unpacked directory, build files for distribution (will be made in the dist directory): `python setup.py sdist`
+* Push to PyPI: `twine upload dist/*`
